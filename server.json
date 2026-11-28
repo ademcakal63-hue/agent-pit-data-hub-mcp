@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ademcakal63-hue/agent-pit-data-hub",
+  "title": "Agent PIT Data Hub — ClinicalTrials, ATS Hiring Velocity, SAM.gov, FDA/SEC & Agent Trust",
+  "description": "Remote Streamable HTTP MCP server providing immutable Point-in-Time (PIT) diffs across ClinicalTrials.gov, Greenhouse/Lever/Ashby ATS hiring velocity, SAM.gov federal contracts + USASpending incumbents, OpenFDA safety warnings + SEC Form 4/8-K, and live MCP/x402 tool-poisoning & uptime audits.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/ademcakal63-hue/agent-pit-data-hub-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://agent-data-hub.ademcakal63.workers.dev/mcp"
+    }
+  ]
+}
