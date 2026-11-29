@@ -3,9 +3,14 @@
   "name": "com.epochrail/pit-data-hub",
   "title": "EpochRail PIT Data Hub",
   "description": "Signed PIT diffs for ClinicalTrials, ATS hiring (2,200+ cos), SAM.gov, FDA/SEC & MCP trust.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://epochrail.com",
   "icons": [
+    {
+      "src": "https://epochrail.com/favicon-192.png",
+      "mimeType": "image/png",
+      "sizes": ["192x192"]
+    },
     {
       "src": "https://epochrail.com/icon.svg",
       "mimeType": "image/svg+xml",
