@@ -1,5 +1,7 @@
 # EpochRail PIT Data Hub (`com.epochrail/pit-data-hub`)
 
+[![mcptry](https://mcptry.com/badge/com.epochrail/pit-data-hub)](https://mcptry.com/servers/com.epochrail/pit-data-hub)
+
 Cryptographically signed (**Ed25519**), immutable **Point-in-Time (PIT)** corporate, regulatory, federal contract, workforce hiring velocity, and pre-flight verification intelligence for autonomous AI agents.
 
 - **Website & Rail Registry:** https://epochrail.com
