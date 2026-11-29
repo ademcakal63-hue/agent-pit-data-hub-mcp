@@ -1,63 +1,57 @@
-# Agent PIT Data Hub — Remote MCP Server & Public Data Infrastructure
+# EpochRail PIT Data Hub (`com.epochrail/pit-data-hub`)
 
-[![Streamable HTTP MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-38bdf8)](https://agent-data-hub.ademcakal63.workers.dev)
-[![Tools](https://img.shields.io/badge/MCP%20Tools-10%20Live-34d399)](https://agent-data-hub.ademcakal63.workers.dev/v1/stats)
+Cryptographically signed (**Ed25519**), immutable **Point-in-Time (PIT)** corporate, regulatory, federal contract, workforce hiring velocity, and MCP/x402 endpoint security intelligence for autonomous AI agents.
 
-**Agent PIT Data Hub** is a live, zero-auth-preview remote **Model Context Protocol (MCP)** server and REST API delivering **immutable daily Point-in-Time (PIT) structured diffs** and cross-walked entity intelligence across 5 public regulatory, workforce, and agent-security datasets:
+- **Website & Docs:** https://epochrail.com
+- **Streamable HTTP MCP Endpoint:** `https://mcp.epochrail.com/mcp`
+- **Official MCP Registry:** `com.epochrail/pit-data-hub` (`v1.0.0`)
+- **Coinbase x402 Bazaar API Base:** `https://api.epochrail.com/x402/v1/*` (Base Mainnet `eip155:8453` USDC)
+- **A2A Agent Card:** https://epochrail.com/.well-known/agent-card.json
+- **Agent Index (`/llms.txt`):** https://epochrail.com/llms.txt
+- **Ed25519 Verification Key:** https://epochrail.com/.well-known/pit-public-key.json
 
-1. **ClinicalTrials.gov Protocol & Completion Date Diffs** — Tracks primary completion date delays/pull-forwards (`delayDays`), status terminations (`TERMINATED`/`SUSPENDED`/`WITHDRAWN`), enrollment shifts, primary outcome edits, eligibility changes, and sponsor/collaborator deals.
-2. **ATS Hiring Velocity & Stale/Ghost-Job Signals (Greenhouse, Lever, Ashby)** — Queue-scaled daily snapshots across hundreds of verified public equities and venture-backed startups tracking hiring surges/freezes, 45d+ stale role ratios, department mix, and engineering USD salary bands.
-3. **SAM.gov Federal Contracts + Amendment Diff + USASpending Incumbent Linker** — Nightly streaming `Windows-1252` bulk CSV diffing on response deadlines, set-aside flips, NAICS/PSC edits, SOW changes, and keyless USASpending incumbent awardee linking.
-4. **OpenFDA Drug Safety Label Diff + SEC Form 4 / 8-K Catalysts** — 5-field OpenFDA safety label diffs (`boxed_warning`, `contraindications`, `warnings_and_cautions`, `adverse_reactions`, `drug_interactions`) paired with structured SEC 8-K high-alpha items (`1.01`, `1.02`, `1.05`, `2.02`, `4.02`, `5.02`, `8.01`) and raw Form 4 XML insider pointers.
-5. **MCP, A2A & x402 Endpoint Trust & Tool-Poisoning Oracle** — Pre-flight deterministic security scanner for live Official MCP Registry & Coinbase x402 Bazaar endpoints checking prompt-injection tool poisoning, silent schema rug-pulls, `payTo` wallet swaps, price spikes, and uptime.
-
----
-
-## Quick Connect (Claude Desktop, Cursor, Windsurf, LangGraph, n8n)
-
-Add this remote Streamable HTTP server to your MCP client configuration:
+## Quick MCP Connection (Claude, Cursor, VS Code, Windsurf, Custom Agents)
 
 ```json
 {
   "mcpServers": {
-    "agent-pit-data-hub": {
+    "epochrail-pit-data-hub": {
       "type": "streamable-http",
-      "url": "https://agent-data-hub.ademcakal63.workers.dev/mcp"
+      "url": "https://mcp.epochrail.com/mcp"
     }
   }
 }
 ```
 
-## Available MCP Tools (10 Live Tools)
+## 11 Read-Only Annotated MCP Tools
 
 | Tool | Description |
 |---|---|
-| `get_hub_stats` | Live PIT Data Hub counts, indexed records by source, entity count, and recent ingest runs |
-| `search_entities` | FTS5 entity cross-walk search across tickers, sponsors, companies, agencies, and MCP endpoints |
-| `get_trial_diffs` | Query ClinicalTrials.gov PIT protocol diffs by event type, sponsor, or timestamp |
-| `get_trial_history` | Complete PIT change history & current state for any NCT ID (with live API v2 fallback) |
-| `get_ats_signals` | Query ATS hiring surges, freezes, headcount deltas, stale spikes, and salary shifts |
-| `get_company_hiring_velocity` | Company-level ATS snapshot (dept mix, 45d+ stale ratio, eng salary median) & PIT timeline |
-| `get_sam_contract_diffs` | Query SAM.gov federal contract amendment diffs + optional USASpending incumbent lookup |
-| `get_fda_sec_catalysts` | Query OpenFDA 5-field safety diffs and SEC Form 8-K / Form 4 structured catalysts |
-| `get_agent_trust_diffs` | Query MCP & x402 endpoint security, tool-poisoning, schema change & uptime PIT events |
-| `audit_agent_endpoint` | Pre-flight deterministic security & tool-poisoning audit for any MCP or x402 URL |
+| `get_hub_stats` | Live PIT database counts, x402 settlement telemetry, and latest Cron run per feed |
+| `search_entities` | FTS5 corporate & regulatory entity cross-walk search (`2,500+` canonical entities) |
+| `get_company_cross_signals` | Unified cross-feed signal bundle merging ATS + SEC + OpenFDA + ClinicalTrials + SAM.gov |
+| `get_trial_diffs` | ClinicalTrials.gov protocol, completion delay, status, enrollment & sponsor diffs |
+| `get_trial_history` | Complete PIT change timeline for any ClinicalTrials.gov `NCT` ID |
+| `get_ats_signals` | Hiring surges, freezes, 45d+ stale/ghost-job spikes & salary shifts across `2,200+` companies |
+| `get_company_hiring_velocity` | Normalized ATS snapshot & PIT timeline for a specific `platform` + `slug` |
+| `get_sam_contract_diffs` | SAM.gov federal contract amendment diffs + optional USASpending incumbent lookup |
+| `get_fda_sec_catalysts` | OpenFDA 5-field safety label diffs + SEC EDGAR Form 8-K high-alpha items & Form 4 XML |
+| `get_agent_trust_diffs` | MCP & x402 endpoint security, tool-poisoning & schema rug-pull ledger |
+| `audit_agent_endpoint` | Live pre-flight security & tool-poisoning audit for any public `https://` MCP/x402 URL |
 
----
+## Direct x402 v2 Machine-to-Machine Endpoints (Base Mainnet USDC)
 
-## On-Demand Pay-Per-Event Apify Actors (MCP & x402 Compatible)
+No signup or API key required for autonomous agents. Every paid response carries `X-PIT-Timestamp`, `X-PIT-Key-Id`, and an Ed25519 `X-PIT-Signature`.
 
-Need high-volume bulk runs, custom filtering, or automated Apify x402 billing? Every feed is also available as a standalone Pay-Per-Event Actor on Apify Store:
+| Endpoint | Price (Base USDC) | Coverage |
+|---|---|---|
+| `GET https://api.epochrail.com/x402/v1/trust/endpoint?url=...` | `$0.005` | Pre-flight MCP/x402 security & tool-poisoning audit |
+| `GET https://api.epochrail.com/x402/v1/trials/diffs` | `$0.01` | Up to 200 ClinicalTrials.gov PIT protocol diffs |
+| `GET https://api.epochrail.com/x402/v1/ats/signals` | `$0.01` | Up to 200 ATS hiring velocity & ghost-job signals |
+| `GET https://api.epochrail.com/x402/v1/sam/diffs` | `$0.01` | Up to 200 SAM.gov federal contract amendment diffs |
+| `GET https://api.epochrail.com/x402/v1/fda/diffs` | `$0.01` | Up to 200 OpenFDA safety & SEC Form 4/8-K catalysts |
+| `GET https://api.epochrail.com/x402/v1/company/signals?q=...` | `$0.02` | Cross-feed company signal bundle (ATS + SEC + FDA + CT.gov + SAM) |
 
-- [AI Crawler Access, Server-HTML Visibility & Bot IP Verifier](https://apify.com/ademcakal_00/ai-crawler-bot-ip-verifier)
-- [ClinicalTrials.gov Protocol & Completion Date Diff Monitor](https://apify.com/ademcakal_00/clinicaltrials-protocol-diff-monitor)
-- [ATS Hiring Velocity, Stale Jobs & Salary Band Monitor](https://apify.com/ademcakal_00/ats-hiring-velocity-monitor)
-- [MCP, A2A & x402 Endpoint Trust & Tool-Poisoning Auditor](https://apify.com/ademcakal_00/mcp-a2a-x402-trust-oracle)
-- [OpenFDA Safety Label Diff & SEC Form 4 / 8-K Catalyst Monitor](https://apify.com/ademcakal_00/openfda-safety-sec-catalyst-monitor)
-- [SAM.gov Federal Contracts, Amendment Diff & USASpending Linker](https://apify.com/ademcakal_00/sam-gov-contracts-amendment-diff-monitor)
-- [Quote, Number & Claim Grounding Verification Gate](https://apify.com/ademcakal_00/quote-claim-hallucination-gate)
+## License
 
----
-
-## Disclaimer
-OpenFDA data is provided for informational regulatory intelligence only. Do not rely on openFDA to make decisions regarding medical care.
+MIT — OpenFDA data is for informational regulatory intelligence only; do not rely on openFDA for medical care decisions.
