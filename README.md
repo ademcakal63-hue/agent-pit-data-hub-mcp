@@ -1,10 +1,11 @@
 # EpochRail PIT Data Hub (`com.epochrail/pit-data-hub`)
 
-Cryptographically signed (**Ed25519**), immutable **Point-in-Time (PIT)** corporate, regulatory, federal contract, workforce hiring velocity, and MCP/x402 endpoint security intelligence for autonomous AI agents.
+Cryptographically signed (**Ed25519**), immutable **Point-in-Time (PIT)** corporate, regulatory, federal contract, workforce hiring velocity, and pre-flight verification intelligence for autonomous AI agents.
 
-- **Website & Docs:** https://epochrail.com
+- **Website & Rail Registry:** https://epochrail.com
+- **Interactive Per-Endpoint Explorer:** https://api.epochrail.com/x402/playground
 - **Streamable HTTP MCP Endpoint:** `https://mcp.epochrail.com/mcp`
-- **Official MCP Registry:** `com.epochrail/pit-data-hub` (`v1.0.0`)
+- **Official MCP Registry:** `com.epochrail/pit-data-hub` (`v1.0.1`)
 - **Coinbase x402 Bazaar API Base:** `https://api.epochrail.com/x402/v1/*` (Base Mainnet `eip155:8453` USDC)
 - **A2A Agent Card:** https://epochrail.com/.well-known/agent-card.json
 - **Agent Index (`/llms.txt`):** https://epochrail.com/llms.txt
@@ -23,7 +24,7 @@ Cryptographically signed (**Ed25519**), immutable **Point-in-Time (PIT)** corpor
 }
 ```
 
-## 11 Read-Only Annotated MCP Tools
+## 13 Read-Only Annotated MCP Tools
 
 | Tool | Description |
 |---|---|
@@ -32,25 +33,29 @@ Cryptographically signed (**Ed25519**), immutable **Point-in-Time (PIT)** corpor
 | `get_company_cross_signals` | Unified cross-feed signal bundle merging ATS + SEC + OpenFDA + ClinicalTrials + SAM.gov |
 | `get_trial_diffs` | ClinicalTrials.gov protocol, completion delay, status, enrollment & sponsor diffs |
 | `get_trial_history` | Complete PIT change timeline for any ClinicalTrials.gov `NCT` ID |
-| `get_ats_signals` | Hiring surges, freezes, 45d+ stale/ghost-job spikes & salary shifts across `2,200+` companies |
+| `get_ats_signals` | Hiring surges, freezes, 45d+ stale/ghost-job spikes & salary shifts across `2,250+` companies |
 | `get_company_hiring_velocity` | Normalized ATS snapshot & PIT timeline for a specific `platform` + `slug` |
 | `get_sam_contract_diffs` | SAM.gov federal contract amendment diffs + optional USASpending incumbent lookup |
 | `get_fda_sec_catalysts` | OpenFDA 5-field safety label diffs + SEC EDGAR Form 8-K high-alpha items & Form 4 XML |
 | `get_agent_trust_diffs` | MCP & x402 endpoint security, tool-poisoning & schema rug-pull ledger |
 | `audit_agent_endpoint` | Live pre-flight security & tool-poisoning audit for any public `https://` MCP/x402 URL |
+| `verify_claim_grounding` | Deterministic zero-LLM quote, number, URL & claim hallucination gate |
+| `audit_ai_crawler_access` | Live RFC 9309 `robots.txt`, `/llms.txt` & server-HTML visibility audit for AI crawlers |
 
-## Direct x402 v2 Machine-to-Machine Endpoints (Base Mainnet USDC)
+## 8 Direct x402 v2 Machine-to-Machine Endpoints (Base Mainnet USDC)
 
 No signup or API key required for autonomous agents. Every paid response carries `X-PIT-Timestamp`, `X-PIT-Key-Id`, and an Ed25519 `X-PIT-Signature`.
 
 | Endpoint | Price (Base USDC) | Coverage |
 |---|---|---|
-| `GET https://api.epochrail.com/x402/v1/trust/endpoint?url=...` | `$0.005` | Pre-flight MCP/x402 security & tool-poisoning audit |
+| `GET https://api.epochrail.com/x402/v1/company/signals?q=...` | `$0.02` | Cross-feed company signal bundle (ATS + SEC + FDA + CT.gov + SAM) |
 | `GET https://api.epochrail.com/x402/v1/trials/diffs` | `$0.01` | Up to 200 ClinicalTrials.gov PIT protocol diffs |
 | `GET https://api.epochrail.com/x402/v1/ats/signals` | `$0.01` | Up to 200 ATS hiring velocity & ghost-job signals |
 | `GET https://api.epochrail.com/x402/v1/sam/diffs` | `$0.01` | Up to 200 SAM.gov federal contract amendment diffs |
 | `GET https://api.epochrail.com/x402/v1/fda/diffs` | `$0.01` | Up to 200 OpenFDA safety & SEC Form 4/8-K catalysts |
-| `GET https://api.epochrail.com/x402/v1/company/signals?q=...` | `$0.02` | Cross-feed company signal bundle (ATS + SEC + FDA + CT.gov + SAM) |
+| `GET https://api.epochrail.com/x402/v1/verify/crawler?url=...` | `$0.01` | Live AI crawler `robots.txt`, `/llms.txt` & HTML visibility audit |
+| `GET https://api.epochrail.com/x402/v1/trust/endpoint?url=...` | `$0.005` | Pre-flight MCP/x402 security & tool-poisoning audit |
+| `GET/POST https://api.epochrail.com/x402/v1/verify/claims` | `$0.005` | Deterministic zero-LLM quote & claim hallucination gate |
 
 ## License
 
