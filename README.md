@@ -59,6 +59,22 @@ No signup or API key required for autonomous agents. Every paid response carries
 | `GET https://api.epochrail.com/x402/v1/trust/endpoint?url=...` | `$0.005` | Pre-flight MCP/x402 security & tool-poisoning audit |
 | `GET/POST https://api.epochrail.com/x402/v1/verify/claims` | `$0.005` | Deterministic zero-LLM quote & claim hallucination gate |
 
+The full, current list of paid routes (14 as of December 2026) is in the [playground](https://api.epochrail.com/x402/playground) and in [`/.well-known/x402`](https://api.epochrail.com/.well-known/x402).
+
+## x402 testnet staging (Base Sepolia)
+
+Every paid route also exists at `https://api.epochrail.com/x402-testnet/v1/*`. It runs the same middleware: x402 v2, a `PAYMENT-REQUIRED` header plus a JSON body, the Bazaar schema and settle-first. It pays in test USDC on Base Sepolia (`eip155:84532`, `0x036CbD53842c5426634e7929541eC2318f3dCF7e`) through the public x402.org facilitator.
+
+A paid testnet call returns the route's documented sample output, not live data. Use it to test an x402 client end to end without spending real USDC.
+
+```bash
+curl -i "https://api.epochrail.com/x402-testnet/v1/trials/diffs?limit=10"   # -> 402 + PAYMENT-REQUIRED
+```
+
+## x402 conformance
+
+On 17 December 2026 an external run of [x402-conformance](https://github.com/atsp-protocol/x402-conformance) 1.7.0 checked all 14 paid mainnet routes with one unpaid GET each. Every graded check passed. The workflow in `.github/workflows/x402-conformance-notify.yml` asks for a re-check of the testnet endpoint on each release.
+
 ## License
 
 MIT — OpenFDA data is for informational regulatory intelligence only; do not rely on openFDA for medical care decisions.

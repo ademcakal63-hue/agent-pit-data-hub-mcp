@@ -1,0 +1,29 @@
+# x402-conformance notify hook (tier 1, External-verified), from the template at
+# https://github.com/atsp-protocol/x402-conformance/blob/main/docs/templates/x402-conformance-notify.yml
+# On each published release it asks the x402-conformance run queue to recheck our public Base Sepolia endpoint
+# (https://api.epochrail.com/x402-testnet/v1/*) from outside: unpaid GETs only, paced, never mainnet, no spend.
+# The server code is not in this repository, so the self-hosted full-suite job of the template is left out.
+#
+# Setup: repository variable X402_CONFORMANCE_ROW_ISSUE = the number of our "Add or update my row" issue; secret X402_CONFORMANCE_TOKEN = a classic token
+# (public_repo scope) of the row's contact account.
+name: x402-conformance-notify
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+env:
+  SLUG: epochrail
+jobs:
+  notify:
+    if: ${{ vars.X402_CONFORMANCE_ROW_ISSUE != '' || false }}
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.X402_CONFORMANCE_TOKEN }}
+      TAG: ${{ github.event.release.tag_name }}
+      ROW: ${{ vars.X402_CONFORMANCE_ROW_ISSUE }}
+    steps:
+      - name: Ask x402-conformance for a tier-1 rerun of this release
+        run: |
+          gh issue comment "$ROW" -R atsp-protocol/x402-conformance \
+            --body "/x402-conformance run slug=$SLUG repo=$GITHUB_REPOSITORY ref=$TAG version=${TAG#v}"
